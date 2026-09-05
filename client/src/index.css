@@ -643,3 +643,97 @@ select.field { appearance: auto; }
   *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .landing-page [data-service-reveal] { opacity: 1 !important; filter: none !important; transform: none !important; }
 }
+
+/* MVP service flow */
+.mvp-loading, .mvp-empty { min-height: 240px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; color: #64748b; text-align: center; }
+.mvp-empty { padding: 42px 24px; border: 1px solid var(--border); border-radius: 20px; background: #fff; }
+.mvp-empty > span { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 17px; color: var(--blue); background: #edf6ff; }
+.mvp-empty h2, .mvp-empty p { margin: 0; }
+.mvp-empty h2 { color: var(--navy); font-size: 21px; }
+.mvp-empty p { max-width: 420px; line-height: 1.7; }
+.mvp-notice { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 18px; padding: 18px 20px; border-radius: 16px; }
+.mvp-notice p { margin: 5px 0 0; }
+.mvp-notice.error { color: #9f3346; background: #fff3f5; border: 1px solid #f4ccd3; }
+.mvp-notice.success { justify-content: flex-start; color: #17634f; background: #effbf6; border: 1px solid #c9ecdf; }
+.mvp-hero { min-height: 280px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 42px; background: linear-gradient(135deg, #fff 0%, #edf7ff 100%); }
+.mvp-hero-copy { max-width: 630px; }
+.mvp-step { display: inline-flex; margin-bottom: 15px; padding: 7px 11px; border-radius: 99px; color: var(--blue); background: #e8f3ff; font-size: 12px; font-weight: 800; }
+.mvp-hero h2 { margin: 0; color: var(--navy); font-size: clamp(25px, 3vw, 35px); letter-spacing: -.04em; }
+.mvp-hero p { margin: 13px 0 25px; color: #64748b; font-size: 16px; line-height: 1.7; }
+.mvp-card-count { width: 170px; height: 170px; flex: 0 0 auto; display: grid; place-items: center; align-content: center; gap: 5px; border-radius: 50%; color: #fff; background: linear-gradient(145deg, #3189df, #0f5daa); box-shadow: 0 18px 35px rgba(33,119,202,.22); }
+.mvp-card-count strong { font-size: 44px; line-height: 1; }
+.mvp-card-count span { font-size: 13px; opacity: .82; }
+.mvp-flow { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 22px 0; padding: 23px 28px; border: 1px solid var(--border); border-radius: 18px; background: #fff; }
+.mvp-flow > div { display: flex; align-items: center; gap: 12px; }
+.mvp-flow b { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; color: var(--blue); background: #edf6ff; }
+.mvp-flow span { display: flex; flex-direction: column; gap: 4px; }
+.mvp-flow small { color: #7a879a; }
+.mvp-quick-grid, .mvp-card-grid, .mvp-benefit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.mvp-quick { width: 100%; display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 15px; padding: 25px; border: 1px solid var(--border); text-align: left; cursor: pointer; }
+.mvp-quick > span, .mvp-card-brand > span { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px; color: var(--blue); background: #edf6ff; }
+.mvp-quick h2, .mvp-quick p { margin: 0; }
+.mvp-quick h2 { color: var(--navy); font-size: 17px; }
+.mvp-quick p { margin-top: 6px; color: #708097; line-height: 1.5; }
+.mvp-card { padding: 27px; }
+.mvp-card-brand { display: flex; align-items: center; justify-content: space-between; }
+.mvp-card-brand small { color: #75859b; }
+.mvp-card h2 { margin: 24px 0 7px; color: var(--navy); font-size: 21px; }
+.mvp-card > p { margin: 0; color: #6d7d93; }
+.mvp-card-actions { display: flex; gap: 10px; margin-top: 26px; padding-top: 20px; border-top: 1px solid #e8eef5; }
+.mvp-card-actions .button { flex: 1; }
+.mvp-transaction-modal { width: min(760px, calc(100vw - 32px)); }
+.mvp-transaction-list { display: flex; flex-direction: column; }
+.mvp-transaction-list article { display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 15px; padding: 17px 2px; border-bottom: 1px solid #e8eef5; }
+.mvp-transaction-list article:last-child { border-bottom: 0; }
+.mvp-transaction-list article > div { display: flex; flex-direction: column; gap: 5px; }
+.mvp-transaction-list small { color: #7a879a; }
+.merchant-category { width: fit-content; padding: 6px 9px; border-radius: 8px; color: #3976b6; background: #edf6ff; font-size: 12px; font-weight: 700; }
+.mvp-benefit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mvp-benefit { display: flex; min-height: 255px; flex-direction: column; padding: 25px; }
+.mvp-benefit h2 { margin: 18px 0 4px; color: var(--navy); font-size: 20px; }
+.mvp-benefit p { margin: 0 0 22px; color: #748399; }
+.mvp-benefit > strong { color: #34445b; line-height: 1.5; }
+.mvp-benefit-value { margin: auto 0 9px; color: var(--blue); font-size: 24px; font-weight: 850; }
+.mvp-benefit small { margin-top: 5px; color: #748399; }
+.mvp-connect-form { padding: 30px; }
+.mvp-form { display: flex; flex-direction: column; gap: 18px; margin-top: 25px; }
+.mvp-form label { display: flex; flex-direction: column; gap: 8px; color: #42536b; font-size: 13px; font-weight: 750; }
+.mvp-form .field { width: 100%; }
+.mvp-submit { width: 100%; margin-top: 5px; }
+.issuer-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.issuer-fieldset legend { margin-bottom: 12px; color: #42536b; font-size: 13px; font-weight: 750; }
+.issuer-fieldset > small { display: block; margin-top: 10px; color: #7a879a; line-height: 1.5; }
+.issuer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.issuer-option { position: relative; min-height: 102px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; padding: 12px 8px; border: 1px solid #dce6f1; border-radius: 15px; color: #44546a; background: #fff; cursor: pointer; transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease; }
+.issuer-option:hover { transform: translateY(-2px); border-color: #9bc5ef; box-shadow: 0 8px 18px rgba(37,103,168,.1); }
+.issuer-option.selected { color: #185f9f; border-color: #4f9be8; background: #f2f8ff; box-shadow: 0 0 0 2px rgba(79,155,232,.12); }
+.issuer-option > svg { position: absolute; top: 8px; right: 8px; color: #3189df; }
+.issuer-option strong { font-size: 12px; line-height: 1.35; text-align: center; }
+.issuer-mark { min-width: 48px; height: 36px; display: grid; place-items: center; padding: 0 7px; border-radius: 11px; color: #fff; font-size: 11px; font-weight: 900; letter-spacing: -.03em; }
+.issuer-mark.shinhan { background: linear-gradient(135deg, #0d70bd, #49a3da); }
+.issuer-mark.kb { color: #342b18; background: #ffcc24; }
+.issuer-mark.samsung { background: #1268b3; font-size: 8px; }
+.issuer-mark.hyundai { color: #111; background: #f3f3f3; border: 1px solid #ddd; font-size: 8px; }
+.issuer-mark.lotte { background: #e51f3e; font-size: 9px; }
+.issuer-mark.woori { background: linear-gradient(135deg, #0878ca, #32a9e8); }
+.issuer-mark.hana { background: #008c83; }
+.issuer-mark.ibk { background: #185aa5; }
+.mvp-connect-success { min-height: 360px; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+.mvp-connect-success > span { width: 62px; height: 62px; display: grid; place-items: center; border-radius: 20px; color: #18835f; background: #e9f9f3; }
+.mvp-connect-success h2 { margin: 20px 0 8px; color: var(--navy); font-size: 25px; }
+.mvp-connect-success p { margin: 0 0 24px; color: #718197; }
+
+@media (max-width: 900px) {
+  .mvp-benefit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .mvp-hero { align-items: flex-start; padding: 28px 22px; }
+  .mvp-card-count { width: 100px; height: 100px; }
+  .mvp-card-count strong { font-size: 30px; }
+  .mvp-flow { align-items: stretch; flex-direction: column; }
+  .mvp-flow > svg { align-self: center; transform: rotate(90deg); }
+  .mvp-quick-grid, .mvp-card-grid, .mvp-benefit-grid { grid-template-columns: 1fr; }
+  .mvp-transaction-list article { grid-template-columns: 1fr auto; }
+  .mvp-transaction-list .merchant-category { grid-column: 1 / -1; }
+  .issuer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

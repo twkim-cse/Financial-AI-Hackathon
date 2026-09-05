@@ -1,0 +1,35 @@
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 20px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f0f5f9;
+}
+
+.auth-tabs button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px;
+  color: #7a8da0;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.auth-tabs button.active {
+  color: #286fae;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(38, 98, 151, .1);
+}
+
+.auth-error {
+  margin: -2px 0 0;
+  padding: 11px 12px;
+  border-radius: 9px;
+  color: #b64d5b;
+  background: #fff1f3;
+  font-size: 12px;
+  line-height: 1.5;
+}
