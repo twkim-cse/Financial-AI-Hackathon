@@ -74,7 +74,7 @@ function AuthModal({ initialMode, onClose, onAuthenticated }: { initialMode: Aut
       <section className="signup-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" onMouseDown={event => event.stopPropagation()}>
         <button className="signup-close" onClick={onClose} aria-label="로그인 창 닫기"><X size={18} /></button>
         <div className="signup-icon">{isRegister ? <Sparkles size={20} /> : <LogIn size={20} />}</div>
-        <p className="signup-kicker">WELCOME TO CARDIVE</p>
+        <p className="signup-kicker">반가워요</p>
         <h2 id="auth-title">{isRegister ? <>카드 혜택을<br /><em>더 쉽게</em> 챙겨볼까요?</> : <>다시 만나서<br /><em>반가워요.</em></>}</h2>
         <p className="signup-description">{isRegister ? "회원가입 후 바로 Cardive를 시작할 수 있어요." : "가입한 이메일과 비밀번호로 로그인해 주세요."}</p>
         <div className="auth-tabs" role="tablist" aria-label="로그인 또는 회원가입 선택">
@@ -120,32 +120,41 @@ export default function Landing({ onAuthenticated }: { onAuthenticated: (name: s
 
   return (
     <main className="landing-page" ref={pageRef}>
-      <nav className="landing-nav">
-        <div className="landing-brand"><span className="landing-logo"><img src="/cardive-logo.png" alt="" /></span><span>Cardive</span></div>
-        <button className="landing-login-link" onClick={() => setAuthMode("login")}>로그인</button>
-      </nav>
-      <section className="landing-hero">
-        <div className="landing-copy">
-          <span className="landing-kicker">CARD BENEFITS, MADE SIMPLE</span>
-          <h1>내 카드 혜택,<br /><em>놓치지 않게</em> 챙겨요.</h1>
-          <p>카드를 연결하고 거래내역을 분류해,<br />필요한 카드 혜택을 빠르게 찾아보세요.</p>
-          <button className="landing-cta" onClick={() => setAuthMode("register")}>무료로 시작하기 <ArrowRight size={18} /></button>
-          <small>가입은 1분이면 충분해요.</small>
-        </div>
-        <div className="landing-visual">
-          <div className="landing-orbit orbit-one" /><div className="landing-orbit orbit-two" /><div className="landing-card-back" />
-          <div className="landing-card"><div className="landing-card-top"><span>연결된 카드</span><Sparkles size={17} /></div><strong>3개</strong><p>최근 거래내역을 카테고리별로 정리했어요</p><div className="landing-meter"><span /></div><div className="landing-card-footer"><span>분류 카테고리</span><b>16개</b></div></div>
-          <div className="landing-float"><Check size={15} /> 거래내역 동기화 완료</div>
-        </div>
+      <section className="kp-intro">
+        <nav className="landing-nav">
+          <div className="landing-brand"><span className="landing-logo"><img src="/cardive-logo.png" alt="" /></span><span>Cardive</span></div>
+          <button className="landing-login-link" onClick={() => setAuthMode("login")}>로그인</button>
+        </nav>
+        <section className="landing-hero">
+          <div className="landing-copy">
+            <span className="landing-kicker">나를 위한 카드 생활</span>
+            <h1>쓰던 카드 그대로,<br /><em>혜택은 더 많이.</em></h1>
+            <p>흩어진 카드와 소비 내역을 한곳에.<br />내가 받을 수 있는 혜택을 Cardive가 찾아드려요.</p>
+            <button className="landing-hero-cta" onClick={() => setAuthMode("register")}>시작하기 <ArrowRight size={18} /></button>
+          </div>
+          <div className="landing-visual">
+            <div className="landing-orbit orbit-one" /><div className="landing-orbit orbit-two" />
+            <div className="landing-mini-wheel" aria-hidden="true"><span className="mini-card mini-card-blue"><i />ONE</span><span className="mini-card mini-card-mint"><i />LIFE</span><span className="mini-card mini-card-coral"><i />PLUS</span></div>
+            <div className="landing-card-back" />
+            <div className="landing-card"><div className="landing-card-top"><span>이번 달 받은 혜택</span><Sparkles size={17} /></div><strong>28,450원</strong><p>연결된 카드 3개의 혜택을 분석했어요</p><div className="landing-meter"><span /></div><div className="landing-card-footer"><span>남은 혜택</span><b>17,300원</b></div></div>
+            <div className="landing-float"><Check size={15} /> 놓친 혜택까지 찾았어요</div>
+          </div>
+        </section>
+      </section>
+      <section className="kp-start-sheet">
+        <span className="kp-start-icon"><CreditCard size={25} /></span>
+        <div><small>카드 혜택 확인을 시작하려면</small><h2>Cardive에 로그인해 주세요.</h2></div>
+        <button className="landing-cta" onClick={() => setAuthMode("register")}>시작하기 <ArrowRight size={18} /></button>
+        <button className="kp-text-action" onClick={() => setAuthMode("login")}>이미 계정이 있어요</button>
       </section>
       <section className="service-intro" aria-labelledby="service-intro-title">
         <div className="service-intro-glow" aria-hidden="true" />
         <div className="service-intro-inner">
-          <header className="service-intro-heading" data-service-reveal><p>WHAT CARDIVE DOES</p><h2 id="service-intro-title">흩어진 카드와 거래내역을<span>찾기 쉬운 혜택 정보로</span></h2><div>Cardive는 보유카드와 승인내역을 연결하고, 소비를 16개 카테고리로 정리해 필요한 카드 혜택을 쉽게 찾도록 도와드려요.</div></header>
+          <header className="service-intro-heading" data-service-reveal><p>Cardive로 할 수 있어요</p><h2 id="service-intro-title">카드는 한곳에<span>혜택은 쉽게</span></h2><div>카드를 연결하면 쓴 돈을 정리하고, 받을 수 있는 혜택을 알려드려요.</div></header>
           <div className="service-feature-grid">{serviceFeatures.map(({ number, icon: Icon, title, description, action }) => <article className="service-feature-card" key={number} data-service-reveal style={{ transitionDelay: `${80 + Number(number) * 70}ms` }}><div className="service-feature-top"><span>{number}</span><i><Icon size={19} /></i></div><h3>{title}</h3><p>{description}</p><strong>{action}</strong></article>)}</div>
         </div>
       </section>
-      <section className="landing-bottom"><BarChart3 size={19} /><p>카드를 연결하고 내 소비와 카드 혜택을 확인해보세요.</p><button onClick={() => setAuthMode("register")}>무료로 시작하기 <ArrowRight size={16} /></button></section>
+      <section className="landing-bottom"><BarChart3 size={19} /><p>카드를 연결하고 내 소비와 카드 혜택을 확인해보세요.</p><button onClick={() => setAuthMode("register")}>시작하기 <ArrowRight size={16} /></button></section>
       {authMode && <AuthModal initialMode={authMode} onClose={() => setAuthMode(null)} onAuthenticated={onAuthenticated} />}
     </main>
   );

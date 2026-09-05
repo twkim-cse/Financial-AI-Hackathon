@@ -30,6 +30,7 @@ export type CardBenefit = {
   id?: number | string;
   cardProductId?: number | string;
   cardName?: string;
+  productName?: string;
   issuer?: string;
   organization?: string;
   category?: string;
@@ -41,8 +42,43 @@ export type CardBenefit = {
   rate?: number | string;
   benefitAmount?: number | string;
   monthlyLimit?: number | string;
+  monthlyCap?: number | string;
   minimumSpend?: number | string;
+  minSpend?: number | string;
+  benefitMinSpend?: number | string;
   previousMonthSpend?: number | string;
+  eligibleMerchants?: string[];
+};
+
+export type MinSpendProgress = {
+  required: number;
+  current: number;
+  remaining: number;
+  achieved: boolean;
+};
+
+export type CategoryAllocation = {
+  category: string;
+  totalSpent: number;
+  transactionCount: number;
+  bestOwnedCard: string | null;
+  expectedDiscount: number;
+  minSpendProgress: MinSpendProgress | null;
+  betterCardAvailable: {
+    cardName: string;
+    expectedDiscount: number;
+  } | null;
+};
+
+export type Recommendation = {
+  categoryAllocations: CategoryAllocation[];
+  totalMissedAmount: number;
+  upgradeRecommendation: {
+    cardName: string;
+    category: string;
+    additionalDiscount: number;
+  } | null;
+  aiSummary: string | null;
 };
 
 async function request<T>(path: string, init: RequestInit = {}, retried = false): Promise<T> {
@@ -72,6 +108,12 @@ export function getCards() {
   return request<ConnectedCard[]>("/cards");
 }
 
+export function deleteCard(cardId: number) {
+  return request<null>(`/cards/${cardId}`, {
+    method: "DELETE",
+  });
+}
+
 export function connectCards(input: { organization: string; loginId: string; password: string }) {
   return request<{ connectedId: string; cards: ConnectedCard[] }>("/cards/connect", {
     method: "POST",
@@ -96,18 +138,34 @@ export function getBenefits(category?: string) {
   return request<unknown>(path).then(normalizeBenefits);
 }
 
+export function getRecommendations() {
+  return request<Recommendation>("/recommendations");
+}
+
 function normalizeBenefits(value: unknown): CardBenefit[] {
   if (!Array.isArray(value)) return [];
-  return value.flatMap(item => {
-    if (!item || typeof item !== "object") return [];
+  const normalized: CardBenefit[] = [];
+  value.forEach(item => {
+    if (!item || typeof item !== "object") return;
     const record = item as CardBenefit & { benefits?: CardBenefit[] };
-    if (!Array.isArray(record.benefits)) return [record];
-    return record.benefits.map(benefit => ({
-      ...benefit,
-      cardProductId: benefit.cardProductId ?? record.cardProductId ?? record.id,
-      cardName: benefit.cardName ?? record.cardName ?? record.name,
-      issuer: benefit.issuer ?? record.issuer,
-      organization: benefit.organization ?? record.organization,
-    }));
+    if (!Array.isArray(record.benefits)) {
+      normalized.push({
+        ...record,
+        cardName: record.cardName ?? record.productName,
+        monthlyLimit: record.monthlyLimit ?? record.monthlyCap,
+        minimumSpend: record.minimumSpend ?? record.benefitMinSpend ?? record.minSpend,
+      });
+      return;
+    }
+    record.benefits.forEach(benefit => normalized.push({
+        ...benefit,
+        cardProductId: benefit.cardProductId ?? record.cardProductId ?? record.id,
+        cardName: benefit.cardName ?? record.cardName ?? record.productName ?? record.name,
+        issuer: benefit.issuer ?? record.issuer,
+        organization: benefit.organization ?? record.organization,
+        monthlyLimit: benefit.monthlyLimit ?? benefit.monthlyCap,
+        minimumSpend: benefit.minimumSpend ?? benefit.benefitMinSpend ?? benefit.minSpend ?? record.minSpend,
+      }));
   });
+  return normalized;
 }

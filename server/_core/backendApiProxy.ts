@@ -1,6 +1,6 @@
 import type { Express, Request } from "express";
 
-const ALLOWED_PATH = /^\/(?:auth\/(?:register|login|refresh|logout)|cards(?:\/.*)?|benefits(?:\/.*)?)$/;
+const ALLOWED_PATH = /^\/(?:auth\/(?:register|login|refresh|logout)|cards(?:\/.*)?|benefits(?:\/.*)?|recommendations)$/;
 
 export function registerBackendApiProxy(app: Express) {
   app.use("/backend-api", async (req, res) => {
