@@ -1,8 +1,6 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
-  BarChart3,
-  Check,
   CreditCard,
   FileSearch,
   LogIn,
@@ -11,6 +9,8 @@ import {
   X,
 } from "lucide-react";
 import { getAuthUser, loginUser, registerUser, saveAuthTokens, saveAuthUser } from "@/lib/auth";
+import CardBuddy from "@/components/CardBuddy";
+import LandingBuddyCycle from "@/components/LandingBuddyCycle";
 
 type AuthMode = "login" | "register";
 
@@ -20,6 +20,12 @@ const serviceFeatures = [
   { number: "03", icon: Target, title: "16개 카테고리 분류", description: "가맹점명과 업종을 기준으로 카페, 교통, 쇼핑 등의 소비를 자동 분류해요.", action: "소비 흐름을 카테고리로" },
   { number: "04", icon: Sparkles, title: "카드 혜택 찾기", description: "검수된 카드 약관 데이터를 바탕으로 원하는 카테고리의 혜택을 찾아요.", action: "필요한 혜택만 빠르게" },
 ];
+
+const caseStudyScreens = [
+  { eyebrow: "01 · 연결", title: "내 카드를 한곳에", copy: "카드사별로 흩어진 카드를 한 번에 연결하고, 이번 달 사용 금액을 바로 확인해요.", kind: "wallet" },
+  { eyebrow: "02 · 정리", title: "소비 흐름이 보여요", copy: "카드 사용 내역을 카테고리별로 정리해서 어디에 가장 많이 썼는지 알려드려요.", kind: "spend" },
+  { eyebrow: "03 · 혜택", title: "받은 혜택과 남은 혜택", copy: "선택한 카드의 혜택을 한눈에 보고, 이번 달에 더 받을 수 있는 금액까지 확인해요.", kind: "benefit" },
+] as const;
 
 function AuthModal({ initialMode, onClose, onAuthenticated }: { initialMode: AuthMode; onClose: () => void; onAuthenticated: (name: string) => void }) {
   const [mode, setMode] = useState<AuthMode>(initialMode);
@@ -73,10 +79,10 @@ function AuthModal({ initialMode, onClose, onAuthenticated }: { initialMode: Aut
     <div className="signup-backdrop" onMouseDown={onClose}>
       <section className="signup-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" onMouseDown={event => event.stopPropagation()}>
         <button className="signup-close" onClick={onClose} aria-label="로그인 창 닫기"><X size={18} /></button>
-        <div className="signup-icon">{isRegister ? <Sparkles size={20} /> : <LogIn size={20} />}</div>
+        <CardBuddy />
         <p className="signup-kicker">반가워요</p>
         <h2 id="auth-title">{isRegister ? <>카드 혜택을<br /><em>더 쉽게</em> 챙겨볼까요?</> : <>다시 만나서<br /><em>반가워요.</em></>}</h2>
-        <p className="signup-description">{isRegister ? "회원가입 후 바로 Cardive를 시작할 수 있어요." : "가입한 이메일과 비밀번호로 로그인해 주세요."}</p>
+        <p className="signup-description">{isRegister ? "회원가입 후 바로 모음을 시작할 수 있어요." : "가입한 이메일과 비밀번호로 로그인해 주세요."}</p>
         <div className="auth-tabs" role="tablist" aria-label="로그인 또는 회원가입 선택">
           <button className={mode === "login" ? "active" : ""} onClick={() => changeMode("login")} role="tab" aria-selected={mode === "login"}>로그인</button>
           <button className={mode === "register" ? "active" : ""} onClick={() => changeMode("register")} role="tab" aria-selected={mode === "register"}>회원가입</button>
@@ -122,39 +128,27 @@ export default function Landing({ onAuthenticated }: { onAuthenticated: (name: s
     <main className="landing-page" ref={pageRef}>
       <section className="kp-intro">
         <nav className="landing-nav">
-          <div className="landing-brand"><span className="landing-logo"><img src="/cardive-logo.png" alt="" /></span><span>Cardive</span></div>
+          <div className="landing-brand"><span className="landing-logo"><img src="/cardive-logo.png" alt="" /></span><span>모음</span></div>
           <button className="landing-login-link" onClick={() => setAuthMode("login")}>로그인</button>
         </nav>
         <section className="landing-hero">
           <div className="landing-copy">
+            <LandingBuddyCycle />
             <span className="landing-kicker">나를 위한 카드 생활</span>
             <h1>쓰던 카드 그대로,<br /><em>혜택은 더 많이.</em></h1>
-            <p>흩어진 카드와 소비 내역을 한곳에.<br />내가 받을 수 있는 혜택을 Cardive가 찾아드려요.</p>
+            <p>흩어진 카드와 소비 내역을 한곳에.<br />내가 받을 수 있는 혜택을 모음이 찾아드려요.</p>
             <button className="landing-hero-cta" onClick={() => setAuthMode("register")}>시작하기 <ArrowRight size={18} /></button>
-          </div>
-          <div className="landing-visual">
-            <div className="landing-orbit orbit-one" /><div className="landing-orbit orbit-two" />
-            <div className="landing-mini-wheel" aria-hidden="true"><span className="mini-card mini-card-blue"><i />ONE</span><span className="mini-card mini-card-mint"><i />LIFE</span><span className="mini-card mini-card-coral"><i />PLUS</span></div>
-            <div className="landing-card-back" />
-            <div className="landing-card"><div className="landing-card-top"><span>이번 달 받은 혜택</span><Sparkles size={17} /></div><strong>28,450원</strong><p>연결된 카드 3개의 혜택을 분석했어요</p><div className="landing-meter"><span /></div><div className="landing-card-footer"><span>남은 혜택</span><b>17,300원</b></div></div>
-            <div className="landing-float"><Check size={15} /> 놓친 혜택까지 찾았어요</div>
           </div>
         </section>
       </section>
-      <section className="kp-start-sheet">
-        <span className="kp-start-icon"><CreditCard size={25} /></span>
-        <div><small>카드 혜택 확인을 시작하려면</small><h2>Cardive에 로그인해 주세요.</h2></div>
-        <button className="landing-cta" onClick={() => setAuthMode("register")}>시작하기 <ArrowRight size={18} /></button>
-        <button className="kp-text-action" onClick={() => setAuthMode("login")}>이미 계정이 있어요</button>
-      </section>
       <section className="service-intro" aria-labelledby="service-intro-title">
-        <div className="service-intro-glow" aria-hidden="true" />
         <div className="service-intro-inner">
-          <header className="service-intro-heading" data-service-reveal><p>Cardive로 할 수 있어요</p><h2 id="service-intro-title">카드는 한곳에<span>혜택은 쉽게</span></h2><div>카드를 연결하면 쓴 돈을 정리하고, 받을 수 있는 혜택을 알려드려요.</div></header>
-          <div className="service-feature-grid">{serviceFeatures.map(({ number, icon: Icon, title, description, action }) => <article className="service-feature-card" key={number} data-service-reveal style={{ transitionDelay: `${80 + Number(number) * 70}ms` }}><div className="service-feature-top"><span>{number}</span><i><Icon size={19} /></i></div><h3>{title}</h3><p>{description}</p><strong>{action}</strong></article>)}</div>
+          <header className="service-intro-heading" data-service-reveal><p>모음 사용 방법</p><h2 id="service-intro-title">카드를 연결하면<span>혜택이 보여요</span></h2><div>복잡한 카드 앱을 오갈 필요 없이, 모음에서 연결하고 확인하면 끝이에요.</div></header>
+          <div className="service-feature-grid service-feature-grid-simple">
+            {serviceFeatures.map(({ number, icon: Icon, title, description, action }) => <article className="service-feature-card" key={number} data-service-reveal><div className="service-feature-top"><span>{number}</span><i><Icon size={19} /></i></div><h3>{title}</h3><p>{description}</p><strong>{action}</strong></article>)}
+          </div>
         </div>
       </section>
-      <section className="landing-bottom"><BarChart3 size={19} /><p>카드를 연결하고 내 소비와 카드 혜택을 확인해보세요.</p><button onClick={() => setAuthMode("register")}>시작하기 <ArrowRight size={16} /></button></section>
       {authMode && <AuthModal initialMode={authMode} onClose={() => setAuthMode(null)} onAuthenticated={onAuthenticated} />}
     </main>
   );

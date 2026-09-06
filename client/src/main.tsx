@@ -7,6 +7,9 @@ import superjson from "superjson";
 import App from "./App";
 import { startLogin } from "./const";
 import "./millie.css";
+import "./studio.css";
+import "./playful.css";
+import "./wireframe.css";
 
 const queryClient = new QueryClient();
 
